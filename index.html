@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GSK Initiative — Prototype C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --sky:#2e9dbf;
+      --sky2:#1a7d9e;
+      --sky-pale:#edf7fb;
+      --crimson:#c0392b;
+      --crim-pale:#fef2f1;
+      --pink:#d4849a;
+      --black:#161616;
+      --white:#fff;
+      --off:#f8f8f6;
+      --muted:#717171;
+      --border:#ebebeb;
+      --serif:'Lora',Georgia,serif;
+      --sans:'Outfit',system-ui,sans-serif;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--sans);color:var(--black);background:var(--white);line-height:1.6;}
+    a{text-decoration:none;color:inherit;}
+    img{display:block;max-width:100%;}
+
+    /* TOP */
+    .topbar{
+      background:var(--sky2);
+      padding:8px 5%;display:flex;justify-content:space-between;align-items:center;
+      font-size:12px;color:rgba(255,255,255,.75);
+    }
+    .topbar a{color:#fff;font-weight:700;}
+
+    /* TICKER */
+    .ticker{background:var(--black);overflow:hidden;white-space:nowrap;}
+    .tinner{display:inline-block;padding:9px 0;animation:rt 30s linear infinite;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.75);letter-spacing:.02em;}
+    .ticker:hover .tinner{animation-play-state:paused;}
+    .tinner span{margin-right:64px;}
+    .tinner span::before{content:'— ';}
+    @keyframes rt{from{transform:translateX(100vw);}to{transform:translateX(-100%);}}
+
+    /* HEADER */
+    .site-header{
+      background:var(--white);
+      border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 5%;
+    }
+    .logo img{height:56px;width:auto;}
+    .hd-right{display:flex;align-items:center;gap:32px;}
+    .hd-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+    .hd-meta span{font-size:11px;color:var(--muted);font-weight:500;}
+    .hd-donate{
+      background:var(--crimson);color:#fff;
+      font-weight:700;font-size:13px;
+      padding:11px 24px;
+      letter-spacing:.04em;text-transform:uppercase;
+      transition:.2s;
+    }
+    .hd-donate:hover{background:#a32626;}
+
+    /* STICKY NAV */
+    .nav{
+      background:var(--sky);
+      position:sticky;top:0;z-index:999;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 5%;height:52px;
+    }
+    .nav-links{display:flex;align-items:center;}
+    .nav-links a{
+      font-size:13.5px;font-weight:600;
+      color:rgba(255,255,255,.85);
+      padding:8px 16px;transition:.2s;
+      letter-spacing:.01em;
+    }
+    .nav-links a:hover{color:#fff;background:rgba(255,255,255,.12);}
+    .nav-search{
+      color:rgba(255,255,255,.75);font-size:13px;font-weight:600;
+      display:flex;align-items:center;gap:6px;cursor:pointer;
+      transition:color .2s;
+    }
+    .nav-search:hover{color:#fff;}
+
+    /* HERO — magazine style with text overlay panel */
+    .hero{
+      position:relative;height:90vh;min-height:520px;
+      overflow:hidden;display:flex;align-items:center;
+    }
+    .hbg{position:absolute;inset:0;}
+    .hslide{
+      position:absolute;inset:0;
+      background-size:cover;background-position:center;
+      opacity:0;animation:hfade 21s infinite;
+    }
+    .hslide:nth-child(1){background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1600&auto=format&fit=crop');animation-delay:0s;}
+    .hslide:nth-child(2){background-image:url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=1600&auto=format&fit=crop');animation-delay:7s;}
+    .hslide:nth-child(3){background-image:url('https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1600&auto=format&fit=crop');animation-delay:14s;}
+    @keyframes hfade{0%,100%{opacity:0;}5%,30%{opacity:1;}36%{opacity:0;}}
+    .hov{position:absolute;inset:0;background:rgba(0,0,0,0.38);}
+    .hero-panel{
+      position:relative;z-index:2;
+      margin-left:5%;
+      background:var(--white);
+      padding:48px 52px 48px 48px;
+      max-width:560px;
+      animation:hp 1s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes hp{from{opacity:0;transform:translateX(-24px);}to{opacity:1;transform:translateX(0);}}
+    .hero-panel::before{
+      content:'';display:block;
+      width:100%;height:4px;
+      background:linear-gradient(90deg,var(--crimson),var(--sky));
+      margin-bottom:28px;
+    }
+    .hero-chip{
+      font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--sky2);display:block;margin-bottom:14px;
+    }
+    .hero-panel h1{
+      font-family:var(--serif);
+      font-size:clamp(28px,3.8vw,46px);
+      font-weight:700;line-height:1.15;
+      color:var(--black);margin-bottom:16px;
+    }
+    .hero-panel p{font-size:15.5px;color:var(--muted);line-height:1.75;margin-bottom:26px;}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+    .btn-sky{background:var(--sky);color:#fff;font-weight:700;font-size:13.5px;padding:13px 26px;transition:.2s;display:inline-block;}
+    .btn-sky:hover{background:var(--sky2);}
+    .btn-line{border:2px solid var(--black);color:var(--black);font-weight:600;font-size:13.5px;padding:11px 24px;transition:.2s;display:inline-block;}
+    .btn-line:hover{background:var(--black);color:#fff;}
+
+    /* STATS — thin bar */
+    .statbar{
+      background:var(--crimson);
+      display:grid;grid-template-columns:repeat(5,1fr);
+    }
+    .sb{
+      padding:24px 14px;text-align:center;
+      border-right:1px solid rgba(255,255,255,.15);color:#fff;
+    }
+    .sb:last-child{border:none;}
+    .sb-n{display:block;font-family:var(--serif);font-size:34px;font-weight:700;line-height:1;margin-bottom:5px;}
+    .sb-l{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8;}
+
+    /* SECTIONS */
+    .sec{padding:84px 5%;}
+    .sl{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);margin-bottom:10px;}
+    .st{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--black);line-height:1.2;margin-bottom:14px;}
+    .sd{font-size:15.5px;color:var(--muted);line-height:1.8;max-width:520px;}
+    .sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:18px;}
+    .shl{flex:1;min-width:240px;}
+    .sm{font-size:13px;font-weight:700;color:var(--sky2);border-bottom:2px solid var(--sky);padding-bottom:2px;transition:.2s;}
+    .sm:hover{color:var(--sky);}
+    .bg-off{background:var(--off);}
+
+    /* PROGRAMS — magazine-style 4-up with rule top */
+    .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);}
+    .pcard{
+      padding:32px 24px 32px;
+      border-right:1px solid var(--border);
+      transition:.25s;
+    }
+    .pcard:last-child{border-right:none;}
+    .pcard:hover{background:var(--sky-pale);}
+    .pcard-bar{width:28px;height:3px;background:var(--crimson);margin-bottom:20px;transition:width .3s;}
+    .pcard:hover .pcard-bar{width:56px;}
+    .pcard .ico{font-size:26px;margin-bottom:12px;}
+    .pcard h3{font-family:var(--serif);font-size:18px;color:var(--black);margin-bottom:8px;}
+    .pcard p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+    /* FEATURE STORY */
+    .feat{
+      display:grid;grid-template-columns:55% 45%;min-height:480px;
+    }
+    .feat-img{overflow:hidden;}
+    .feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+    .feat:hover .feat-img img{transform:scale(1.04);}
+    .feat-body{
+      background:var(--off);
+      padding:60px 48px;
+      display:flex;flex-direction:column;justify-content:center;
+      border-left:4px solid var(--crimson);
+    }
+    .feat-body .sl{color:var(--crimson);}
+    .feat-body .st{color:var(--black);}
+    .feat-body p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:28px;}
+    .btn-cr{background:var(--crimson);color:#fff;font-weight:700;font-size:13.5px;padding:13px 26px;display:inline-block;transition:.2s;}
+    .btn-cr:hover{background:#a32626;}
+
+    /* NEWS */
+    .ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .nc{overflow:hidden;border:1px solid var(--border);transition:.3s;}
+    .nc:hover{box-shadow:0 10px 32px rgba(0,0,0,.09);transform:translateY(-3px);}
+    .nthumb{height:200px;overflow:hidden;}
+    .nthumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+    .nc:hover .nthumb img{transform:scale(1.06);}
+    .nbody{padding:22px;}
+    .ntag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky2);background:var(--sky-pale);padding:4px 10px;margin-bottom:11px;}
+    .nbody h3{font-family:var(--serif);font-size:17px;color:var(--black);margin-bottom:8px;line-height:1.3;}
+    .nbody p{font-size:13.5px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+    .nfoot{font-size:12px;color:var(--muted);padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;}
+    .nfoot a{color:var(--crimson);font-weight:700;}
+
+    /* PRINCIPLES */
+    .prin{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);}
+    .prc{
+      padding:32px 26px;border-right:1px solid var(--border);
+      position:relative;
+    }
+    .prc:last-child{border-right:none;}
+    .prc::before{content:attr(data-n);position:absolute;top:24px;right:20px;font-family:var(--serif);font-size:52px;font-weight:700;color:rgba(46,157,191,.08);line-height:1;}
+    .prc h3{font-size:15.5px;font-weight:700;color:var(--black);margin-bottom:8px;position:relative;}
+    .prc p{font-size:13.5px;color:var(--muted);line-height:1.7;position:relative;}
+    .prc-sky{border-top:3px solid var(--sky);}
+    .prc-cr{border-top:3px solid var(--crimson);}
+
+    /* EVENTS */
+    .egrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--border);}
+    .ecard{
+      padding:26px 30px;
+      display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;
+      border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+      transition:.2s;
+    }
+    .ecard:nth-child(2n){border-right:none;}
+    .ecard:nth-last-child(-n+2){border-bottom:none;}
+    .ecard:hover{background:var(--sky-pale);}
+    .edate{text-align:center;}
+    .edate .d{display:block;font-family:var(--serif);font-size:32px;font-weight:700;color:var(--black);line-height:1;}
+    .edate .m{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--crimson);}
+    .einfo h3{font-size:15px;font-weight:600;color:var(--black);margin-bottom:3px;line-height:1.3;}
+    .einfo p{font-size:13px;color:var(--muted);}
+
+    /* CTA */
+    .cta{
+      background:var(--sky);
+      padding:0 5%;
+      display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;
+      min-height:180px;
+    }
+    .cta h2{font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);color:#fff;margin-bottom:6px;}
+    .cta p{font-size:15px;color:rgba(255,255,255,.75);}
+    .btn-wh2{background:#fff;color:var(--sky2);font-weight:700;font-size:14px;padding:15px 32px;display:inline-block;transition:.2s;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
+    .btn-wh2:hover{background:var(--sky-pale);}
+
+    /* FOOTER */
+    footer{background:#0f1618;color:rgba(255,255,255,.55);}
+    .ftop{padding:56px 5% 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;}
+    .flogo img{height:46px;width:auto;filter:brightness(0) invert(1);margin-bottom:14px;}
+    .flogo p{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.4);}
+    .fcol h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:14px;}
+    .fcol ul{list-style:none;}
+    .fcol li{margin-bottom:9px;}
+    .fcol a{font-size:13.5px;color:rgba(255,255,255,.45);transition:color .2s;}
+    .fcol a:hover{color:#fff;}
+    .fbot{padding:16px 5%;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:8px;}
+    .fbot a{color:rgba(255,255,255,.3);margin-left:14px;transition:color .2s;}
+    .fbot a:hover{color:#fff;}
+
+    @media(max-width:1024px){
+      .pgrid{grid-template-columns:repeat(2,1fr);}
+      .ftop{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:900px){
+      .statbar{grid-template-columns:repeat(3,1fr);}
+      .hero-panel{margin:5%;max-width:none;}
+      .feat{grid-template-columns:1fr;}
+      .feat-img{height:260px;}
+      .feat-body{padding:36px 28px;}
+      .ngrid{grid-template-columns:1fr 1fr;}
+      .prin{grid-template-columns:repeat(2,1fr);}
+      .egrid{grid-template-columns:1fr;}
+      .ecard:nth-child(2n){border-right:none;}
+      .ecard{border-bottom:1px solid var(--border);}
+      .cta{grid-template-columns:1fr;min-height:auto;padding:48px 5%;}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .ngrid{grid-template-columns:1fr;}
+      .statbar{grid-template-columns:repeat(2,1fr);}
+      .pgrid{grid-template-columns:1fr;}
+      .pcard{border-right:none;border-bottom:1px solid var(--border);}
+      .prin{grid-template-columns:1fr;}
+      .prc{border-right:none;border-bottom:1px solid var(--border);}
+      .ftop{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <span>Empowering communities. Changing lives for over 20 years.</span>
+    <a href="#">Donate Now →</a>
+  </div>
+
+  <div class="ticker">
+    <div class="tinner">
+      <span>Education outreach reaches 5,000 children across West Africa</span>
+      <span>Emergency food support expanded across 12 communities</span>
+      <span>New child protection initiative launched globally</span>
+      <span>Health and sanitation project begins this month</span>
+      <span>50 children reintegrated into families this quarter</span>
+      <span>Education outreach reaches 5,000 children across West Africa</span>
+      <span>Emergency food support expanded across 12 communities</span>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <a href="#" class="logo"><img src="gsk_logo.png" alt="GSK Initiative"></a>
+    <div class="hd-right">
+      <div class="hd-meta">
+        <span>Registered Charity · Est. 2006</span>
+        <span>info@gskinitiative.org</span>
+      </div>
+      <a href="#" class="hd-donate">Donate Now</a>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Programs</a>
+      <a href="#">Stories</a>
+      <a href="#">Blog</a>
+      <a href="#">Events</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="nav-search">⌕ Search</div>
+  </nav>
+
+  <section class="hero">
+    <div class="hbg">
+      <div class="hslide"></div>
+      <div class="hslide"></div>
+      <div class="hslide"></div>
+    </div>
+    <div class="hov"></div>
+    <div class="hero-panel">
+      <span class="hero-chip">Supporting Children Through Education</span>
+      <h1>Every Child Deserves a Future</h1>
+      <p>GSK Initiative provides education, family support, reintegration, empowerment and advocacy for the world's most vulnerable children.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-sky">Donate Now</a>
+        <a href="#" class="btn-line">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="statbar">
+    <div class="sb"><span class="sb-n">146+</span><span class="sb-l">Interventions</span></div>
+    <div class="sb"><span class="sb-n">80+</span><span class="sb-l">Events</span></div>
+    <div class="sb"><span class="sb-n">50+</span><span class="sb-l">Re-integrations</span></div>
+    <div class="sb"><span class="sb-n">38+</span><span class="sb-l">Families Supported</span></div>
+    <div class="sb"><span class="sb-n">20</span><span class="sb-l">Years of Experience</span></div>
+  </div>
+
+  <section class="sec">
+    <div class="sh">
+      <div class="shl">
+        <span class="sl">Our Work</span>
+        <h2 class="st">Programs That Change Lives</h2>
+        <p class="sd">Proven, child-centred programmes addressing the root causes of vulnerability.</p>
+      </div>
+      <a href="#" class="sm">All Programs →</a>
+    </div>
+    <div class="pgrid">
+      <div class="pcard"><div class="pcard-bar"></div><div class="ico"><i class="fa-solid fa-bullhorn"></i></div><h3>Advocacy</h3><p>Amplifying the rights and welfare of vulnerable children at every level — from community to government.</p></div>
+      <div class="pcard"><div class="pcard-bar"></div><div class="ico"><i class="fa-solid fa-book-open"></i></div><h3>Education</h3><p>Connecting street children to quality learning and providing the tools they need to stay in school.</p></div>
+      <div class="pcard"><div class="pcard-bar"></div><div class="ico"><i class="fa-solid fa-hand-holding-hand"></i></div><h3>Empowerment</h3><p>Building confidence and life skills so children and families can shape their own futures.</p></div>
+      <div class="pcard"><div class="pcard-bar"></div><div class="ico"><i class="fa-solid fa-dumbbell"></i></div><h3>Vocational Training</h3><p>Practical skills training for adolescents and youth — creating sustainable pathways out of poverty.</p></div>
+    </div>
+  </section>
+
+  <section style="padding:0;">
+    <div class="feat">
+      <div class="feat-img">
+        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?q=80&w=1200&auto=format&fit=crop" alt="Children in a learning environment">
+      </div>
+      <div class="feat-body">
+        <span class="sl">Impact Story</span>
+        <h2 class="st">Empowering 500 Children Through Education</h2>
+        <p>In partnership with local schools and community leaders, our initiative provided books, uniforms and mentorship to over 500 previously out-of-school children. Early results show a 78% retention rate.</p>
+        <a href="#" class="btn-cr">Read the Full Story →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-off">
+    <div class="sh">
+      <div class="shl">
+        <span class="sl">Stories & Updates</span>
+        <h2 class="st">Latest from the Field</h2>
+      </div>
+      <a href="#" class="sm">All Stories →</a>
+    </div>
+    <div class="ngrid">
+      <article class="nc">
+        <div class="nthumb"><img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy"></div>
+        <div class="nbody"><span class="ntag">Health</span><h3>Community Health Outreach Reaches 3,000 Families</h3><p>Our health team delivered basic screening and sanitation education across three states.</p><div class="nfoot"><span>March 2026</span><a href="#">Read More →</a></div></div>
+      </article>
+      <article class="nc">
+        <div class="nthumb"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy"></div>
+        <div class="nbody"><span class="ntag">Empowerment</span><h3>New Vocational Centre Opens in Ibadan</h3><p>Young people aged 15–24 now access skills training in carpentry, tailoring and digital literacy.</p><div class="nfoot"><span>February 2026</span><a href="#">Read More →</a></div></div>
+      </article>
+      <article class="nc">
+        <div class="nthumb"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy"></div>
+        <div class="nbody"><span class="ntag">Advocacy</span><h3>GSK Joins Global Coalition on Child Rights</h3><p>We joined 47 organisations calling for stronger protections for street-connected children.</p><div class="nfoot"><span>January 2026</span><a href="#">Read More →</a></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sh">
+      <div class="shl">
+        <span class="sl">How We Work</span>
+        <h2 class="st">Our Guiding Principles</h2>
+        <p class="sd">Four commitments that shape everything we do — from field operations to global partnerships.</p>
+      </div>
+    </div>
+    <div class="prin">
+      <div class="prc prc-sky" data-n="01"><h3>Listen</h3><p>We place children at the centre of every decision. Their voices shape our programmes and priorities.</p></div>
+      <div class="prc prc-cr" data-n="02"><h3>Focus</h3><p>We direct energy where impact is measurable — investing in proven approaches that change lives.</p></div>
+      <div class="prc prc-sky" data-n="03"><h3>Safety</h3><p>Child welfare is non-negotiable. Every interaction is governed by strict safeguarding standards.</p></div>
+      <div class="prc prc-cr" data-n="04"><h3>Partnership</h3><p>We work alongside governments, NGOs and communities — lasting change requires collective effort.</p></div>
+    </div>
+  </section>
+
+  <section class="sec bg-off">
+    <div class="sh">
+      <div class="shl">
+        <span class="sl">Calendar</span>
+        <h2 class="st">Upcoming Events</h2>
+      </div>
+      <a href="#" class="sm">Full Calendar →</a>
+    </div>
+    <div class="egrid">
+      <div class="ecard"><div class="edate"><span class="d">12</span><span class="m">Apr</span></div><div class="einfo"><h3>International Day for Street Children</h3><p>Global awareness event — join our advocacy campaign online</p></div></div>
+      <div class="ecard"><div class="edate"><span class="d">16</span><span class="m">Jun</span></div><div class="einfo"><h3>Day of the African Child</h3><p>Community events and school outreach across five cities</p></div></div>
+      <div class="ecard"><div class="edate"><span class="d">18</span><span class="m">Aug</span></div><div class="einfo"><h3>Week on Ending Violence Against Children</h3><p>Five-day programme of workshops, talks and policy sessions</p></div></div>
+      <div class="ecard"><div class="edate"><span class="d">11</span><span class="m">Oct</span></div><div class="einfo"><h3>International Day of the Girl Child</h3><p>Celebration and fundraiser supporting girls' education</p></div></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>Be Part of the Change</h2>
+      <p>Every contribution — however small — gives a child a fighting chance at a better future.</p>
+    </div>
+    <a href="#" class="btn-wh2">Donate Today</a>
+  </div>
+
+  <footer>
+    <div class="ftop">
+      <div class="flogo">
+        <img src="gsk_logo.png" alt="GSK Initiative">
+        <p>A non-profit organisation dedicated to improving the lives of street-connected and vulnerable children through education, reintegration, and advocacy.</p>
+      </div>
+      <div class="fcol"><h4>Organisation</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Our Team</a></li><li><a href="#">Annual Reports</a></li><li><a href="#">Partners</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div class="fcol"><h4>Programs</h4><ul><li><a href="#">Education</a></li><li><a href="#">Advocacy</a></li><li><a href="#">Empowerment</a></li><li><a href="#">Vocational Training</a></li><li><a href="#">Family Support</a></li></ul></div>
+      <div class="fcol"><h4>Get Involved</h4><ul><li><a href="#">Donate</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Partner With Us</a></li><li><a href="#">Contact</a></li><li><a href="#">Press</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 GSK Initiative. All rights reserved. Registered Charity.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Accessibility</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
